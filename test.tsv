@@ -1,0 +1,219 @@
+启用插件	Enable mod
+物品统一为0.01公斤	Set item weight to 0.01 kg
+统一重量包括容器	Include containers in weight override
+负重阈值倍率	Carry thresholds
+体力上限倍率	Max stamina
+体力恢复倍率	Stamina recovery
+手臂耐力上限倍率	Max arm stamina
+手臂耐力恢复倍率	Arm stamina recovery
+力量	Strength
+耐力	Endurance
+生命力	Vitality
+健康	Health
+代谢	Metabolism
+搜索	Search
+感知	Perception
+专注	Attention
+头部	Head
+胸部	Thorax
+腹部	Stomach
+左臂	Left arm
+右臂	Right arm
+左腿	Left leg
+右腿	Right leg
+解锁赛季交易	Seasonal trading
+开放赛季页面领取条件	Unlock seasonal page rewards
+候选武器箱	Weapon case (alt.)
+姜饼钥匙串	Gingerbread keychain
+弹匣箱	Magazine case
+插板箱	Armor plate case
+Discord工具箱	Discord toolbox
+WZ钱包	WZ wallet
+螺栓盒	Bolt box
+文件包	Documents case
+候选文件包	Documents case (alt.)
+Twitch狗牌盒	Twitch dogtag case
+物品箱	Items case
+钥匙箱	Key case
+钱箱	Money case
+HotRod食品箱	Hot Rod food case
+注射器盒	Injector case
+开发版垃圾箱	Dev junk box
+钥匙卡盒	Keycard holder
+Loui钱包	Loui wallet
+THICC武器箱	THICC weapon case
+候选医疗箱	Medicine case (alt.)
+钥匙串	Key tool
+SheefGG钱箱	SheefGG money case
+SICC包	SICC pouch
+海报筒	Poster tube
+武器箱	Weapon case
+医疗箱	Medicine case
+狗牌盒	Dogtag case
+食品箱	Food case
+手榴弹箱	Grenade case
+垃圾箱	Junk box
+手枪箱	Pistol case
+主播箱	Streamer case
+钱包	Wallet
+THICC物品箱	THICC items case
+弹药箱	Ammo case
+候选旅行箱	Suitcase (alt.)
+自定义容器	Custom containers
+抗压能力	Stress resistance
+免疫力	Immunity
+智力	Intellect
+魅力	Charisma
+记忆	Memory
+弹匣训练	Mag drills
+手枪	Pistols
+左轮手枪	Revolvers
+冲锋枪	SMGs
+突击步枪	Assault rifles
+霰弹枪	Shotguns
+狙击步枪	Sniper rifles
+轻机枪	Light machine guns
+重机枪	Heavy machine guns
+发射器	Launchers
+下挂发射器	Underbarrel launchers
+投掷	Throwing
+其他武器	Other weapons
+近战	Melee
+精确射手步枪	Marksman rifles
+快速拔枪	Quick draw
+瞄准精通	Aim mastery
+后坐力控制	Recoil control
+故障排除	Troubleshooting
+狙击技巧	Sniping
+隐蔽移动	Covert movement
+匍匐移动	Prone movement
+急救	First aid
+战地医疗	Field medicine
+外科手术	Surgery
+轻型护甲	Light armor
+重型护甲	Heavy armor
+武器改装	Weapon modding
+高级改装	Advanced modding
+夜间行动	Night operations
+静默行动	Silent operations
+开锁	Lockpicking
+武器维护	Weapon maintenance
+自由交易	Free trading
+拍卖	Auctions
+清理行动	Clean operations
+物物交换	Barter
+地下关系	Shadow connections
+任务执行	Task performance
+BEAR突击行动	BEAR assault ops
+BEAR威望	BEAR authority
+BEAR的AK系统	BEAR AK systems
+BEAR大口径	BEAR heavy caliber
+BEAR蛮力	BEAR raw power
+USEC的AR系统	USEC AR systems
+USEC深度改装	USEC deep modding
+USEC远程瞄具	USEC optics
+USEC谈判	USEC negotiation
+USEC战术	USEC tactics
+瞄准训练	Aim drills
+藏身处管理	Hideout management
+制作	Crafting
+跳蚤买卖免等级	No flea level gate
+同时上架上限	Active offer limit
+容器配置已变化，请重新打开面板。	Container settings changed. Reopen panel.
+特殊一键设置	Quick settings
+负重与耐力	Load & stamina
+角色技能	Skills
+身体血量	Health
+容器设置	Containers
+跳蚤市场	Flea market
+商人好感	Traders
+关闭统一重量后，恢复普通物品原重，保留容器设置。	Turn off the weight override to restore item weights. Container settings stay in effect.
+输入 0.1 至 100 倍。1 为原始数值。	Enter a multiplier from 0.1 to 100. Use 1 for the original value.
+技能下限 1–51 级。未设置时显示当前等级，清空可取消设置。	Set a minimum level (1–51). Unset fields show current levels. Clear a field to remove the override.
+血量上限至少为 1。未设置时显示当前上限，清空可取消设置。	Maximum HP must be at least 1. Unset fields show current limits. Clear a field to remove the override.
+显示服务端尺寸或已保存待生效值。只保存改动的箱子，缩小前务必清空。	Shows server or pending values. Only edited cases are saved. Empty cases before shrinking them.
+免等级仅调整买卖门槛，禁售和手续费规则不变。上限按在售条目计算。	Removing the level gate keeps fees and bans intact. Each active offer counts as one slot.
+只对当前 PMC 修改一次，支持负数和小数。商人等级仍受角色等级和交易额限制。	Applies once to this PMC. Negative values and decimals allowed. Level and sales requirements still apply.
+已保存，重启服务端和游戏生效。	Saved. Restart the server and game.
+保存失败，请检查文件权限。	Save failed. Check file permissions.
+好感输入无效，已保留原值。	Invalid rep. Previous value kept.
+已选择按信誉计算上限。	Offer limit now follows reputation.
+上限需为整数，已保留原值。	Enter a whole number. Limit unchanged.
+请输入整数，已保留原值。	Enter a whole number. Value unchanged.
+请输入数字，已保留原值。	Enter a number. Value unchanged.
+直接键入数字，回车或点击下一项。	Type a number and press Enter or click another field.
+是否确认保存修改？	Save changes?
+保存并退出后，重启本机服务端和游戏生效。	Restart the server and game after saving.
+取消可返回编辑。技能和血量修改会写入存档。	Cancel to edit. Skill and HP changes affect your profile.
+取消	Cancel
+保存	Save
+正在读取当前角色…	Loading PMC data…
+未读取到角色数值，已隐藏输入框。请检查服务端版本。	No PMC data. Check the server version. Editing is unavailable.
+正在读取商人好感…	Loading trader standing…
+未读到当前角色的商人好感，请确认双端均已更新。	No trader data. Check that both client and server are up to date.
+商人	Trader
+当前好感	Current rep
+目标好感	Target rep
+目标值填回当前值可取消待生效修改。保存后重启服务端和游戏。	Enter the current value to cancel a pending change. Restart the server and game after saving.
+1 级起可购买和上架	Buy and sell from level 1
+已开启	On
+已关闭	Off
+刷新数据	Refresh
+正在读取当前角色的跳蚤市场数据…	Loading flea market data…
+在售数量	Active offers
+未读取到市场数据，请检查服务端版本后刷新。	No market data. Check the server version and refresh.
+当前在售	Active offers
+ 条	 offers
+市场等级	Market level
+当前市场门槛   	Minimum level   
+ 级	 
+普通名额	Standard slots
+特殊名额	Special slots
+未匹配到当前信誉档位，已隐藏上限输入。	No matching reputation tier. The limit field is hidden.
+当前信誉档位上限	Current reputation limit
+自定义同时上架上限（1–200）	Active offer limit (1–200)
+按信誉	By reputation
+恢复按信誉计算	Reset to reputation
+点击「按信誉」切换为固定上限。固定值适用于全部信誉档位和版本。	Click “By reputation” to set a fixed limit for all reputation tiers and editions.
+保存后需重启服务端和游戏。降低上限不会主动撤回商品。	Restart the server and game after saving. Lowering the limit keeps existing offers active.
+ContainerFlow    /    特殊一键设置	ContainerFlow    /    Quick settings
+关闭	Close
+应用已保存的修改	Apply saved changes
+赛季功能为实验选项。停用前请清空已扩容的箱子。	Seasonal options are experimental. Empty expanded cases before disabling the mod.
+上次保存的倍率	Last saved multipliers
+恢复游戏默认值	Restore defaults
+本页倍率已还原为 1，保存后生效。	Reset to 1. Save to apply.
+只重置本页五项倍率。	Only resets the five multipliers on this page.
+容器	Container
+列	Columns
+行	Rows
+空重 kg	Empty kg
+正在读取…	Loading…
+自定义容器配置接管   	Custom override   
+未读取到有效尺寸，禁止编辑	Invalid or missing dimensions. Editing disabled.
+有未保存的修改	Unsaved changes
+没有未保存的修改	No unsaved changes
+正在读取角色数值…	Loading PMC data…
+角色读取失败，已隐藏输入框	No PMC data. Editing disabled.
+上一页	Previous
+下一页	Next
+保存修改	Save changes
+撤销修改	Undo
+Prapor · 毛商	Prapor
+Therapist · 大妈	Therapist
+Fence · 黑商	Fence
+Skier · 滑雪者	Skier
+Peacekeeper · 美商	Peacekeeper
+Mechanic · 机械师	Mechanic
+Ragman · 服装商	Ragman
+Jaeger · 耶格	Jaeger
+Ref · 裁判	Ref
+Lightkeeper · 灯塔商人	Lightkeeper
+语言偏好未保存，仅本次有效。	Language changed for this session only.
+普通版 3 条    特殊版 8 条	Standard 3    Special 8
+当前市场门槛   15 级	Minimum level   15
+7 条	7
+负重阈值倍率   × 1.5	Carry thresholds   × 1.5
+自定义容器配置接管   7 8 0.5	Custom override   7 8 0.5
+-1.52	-1.52
+中文 / English	中文 / English
