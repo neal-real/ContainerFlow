@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>ContainerFlow · 恢复容器尺寸</title>
+<style>body{background:#10181d;color:#e4ecec;max-width:860px;margin:6vh auto;padding:16px;font:16px/1.7 system-ui}p{color:#bdced0}h1,b{color:#7ce1c5}label{display:block;background:#1c2a30;padding:16px;margin:8px 0}input{margin-left:16px}button,input::file-selector-button{padding:9px 16px;border:0;border-radius:5px;background:#88ead0;color:#132126;cursor:pointer}button:disabled{opacity:.4}table{width:100%;margin:20px 0;text-align:left}td,th{border-bottom:1px solid #344950;padding:8px}#msg{color:#ffd392}</style>
+<h1>恢复容器尺寸</h1>
+<p>请先关闭游戏和服务端，备份存档和配置。文件只在浏览器本地读取。只对比两份文件都有明确尺寸的箱子，按列和行分别取较大值。只改勾选项，保留当前空重及其他配置。自定义容器接管的箱子会跳过。</p>
+<label>当前 ContainerFlow.settings.ini <input type=file id="cur"></label>
+<label>旧版 .ini.bak、.cfg 或备份 .ini <input type=file id="old"></label>
+<div id="msg" role="status"></div>
+<table><thead><tr><th>恢复</th><th>容器</th><th>当前</th><th>备份</th><th>恢复后</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="save" disabled>下载修复后的配置</button>
+<p>确认下载文件名为 ContainerFlow.settings.ini，去掉浏览器可能添加的 (1)，再替换游戏目录 BepInEx/config 下的同名文件。若没有找到旧值，请保留原文件。工具无法恢复存档中已删除的物品。若“应用已保存的修改”关闭，服务端不会加载尺寸。</p>
+<script>
+const boxes={
+  "候选武器箱": "6a997c6e21aaf68dc6045d88",
+  "姜饼钥匙串": "62a09d3bcf4a99369e262447",
+  "弹匣箱": "5c127c4486f7745625356c13",
+  "插板箱": "67600929bd0a0549d70993f6",
+  "Discord工具箱": "688b2dba67bf6fa26c07e918",
+  "WZ钱包": "60b0f6c058e0b0481a09ad11",
+  "螺栓盒": "693bfb50d5c25889e701d444",
+  "文件包": "590c60fc86f77412b13fddcf",
+  "候选文件包": "6a99780174a5ba1141063ea7",
+  "Twitch狗牌盒": "6937ecc3dbdccab44605fcf0",
+  "物品箱": "59fb042886f7746c5005a7b2",
+  "钥匙箱": "67d3ed3271c17ff82e0a5b0b",
+  "钱箱": "59fb016586f7746d0d4b423a",
+  "HotRod食品箱": "6937ecd37713b904480013ac",
+  "注射器盒": "619cbf7d23893217ec30b689",
+  "开发版垃圾箱": "5c0a5f6c86f774753654890e",
+  "钥匙卡盒": "619cbf9e0a7c3a1a2731940a",
+  "Loui钱包": "6937eccbfd921faceb0dfecd",
+  "THICC武器箱": "5b6d9ce188a4501afc1b2b25",
+  "候选医疗箱": "6a997c025aec2a3abc08b152",
+  "钥匙串": "59fafd4b86f7745ca07e1232",
+  "SheefGG钱箱": "69f9d319c906cd16da03b374",
+  "SICC包": "5d235bb686f77443f4331278",
+  "海报筒": "697883474afb9f7de10380ba",
+  "武器箱": "59fb023c86f7746d0d4b423c",
+  "医疗箱": "5aafbcd986f7745e590fff23",
+  "狗牌盒": "5c093e3486f77430cb02e593",
+  "食品箱": "5c093db286f7740a1b2617e3",
+  "手榴弹箱": "5e2af55f86f7746d4159f07c",
+  "垃圾箱": "5b7c710788a4506dec015957",
+  "手枪箱": "567143bf4bdc2d1a0f8b4567",
+  "主播箱": "66bc98a01a47be227a5e956e",
+  "钱包": "5783c43d2459774bbe137486",
+  "THICC物品箱": "5c0a840b86f7742ffa4f2482",
+  "弹药箱": "5aafbde786f774389d0cbc0f",
+  "候选旅行箱": "6a997ccf7343f4360100abe6"
+};
+function read(text){
+ const lines=text.split(/(\r\n|\n|\r)/), data=new Map(), blocked=new Set();
+ lines.forEach((line,i)=>{
+ const name=line.split('=')[0].trim();
+ if(name==='自定义容器')for(const row of line.slice(line.indexOf('=')+1).split('|')){
+ const [id,k]=row.trim().split(/\s+/);if(+k===0)blocked.add(id.toLowerCase())}
+ if(!Object.hasOwn(boxes,name))return;
+ const m=line.match(/^([^=]+=\s*)(\d+)(\s+)(\d+)(\s+\S+\s*)$/);
+ data.delete(name);
+ if(m&&+m[2]>0&&+m[4]>0&&+m[2]<=100&&+m[4]<=100&&Number.isFinite(+m[5])&&+m[5]>=0)
+ data.set(name,{i,m,x:+m[2],y:+m[4]});
+ });return {lines,data,blocked};
+}
+function compare(now,before){
+ const result=[];
+ for(const [name,a] of now.data){
+ const b=before.data.get(name);if(!b||now.blocked.has(boxes[name])||before.blocked.has(boxes[name]))continue;
+ const x=Math.max(a.x,b.x),y=Math.max(a.y,b.y);
+ if(x>a.x||y>a.y)result.push({name,a,b,x,y});
+ }return result;
+}
+function output(now,list){
+ const lines=now.lines.slice();
+ for(const {a,x,y} of list)lines[a.i]=a.m[1]+x+a.m[3]+y+a.m[5];
+ return lines.join('');
+}
+const get=id=>document.getElementById(id),cur=get('cur'),old=get('old'),save=get('save'),rows=get('rows'),msg=get('msg');
+let seq=0;
+cur.onchange=old.onchange=async()=>{
+ const turn=++seq;save.disabled=true;rows.replaceChildren();msg.textContent='';
+ if(!cur.files.length||!old.files.length)return;
+ try{
+ if(cur.files[0].name.toLowerCase()!=='containerflow.settings.ini')throw Error('第一项请选择当前的 ContainerFlow.settings.ini');
+ const [s,t]=await Promise.all([cur.files[0].text(),old.files[0].text()]);if(turn!==seq)return;
+ const now=read(s),list=compare(now,read(t));
+ msg.textContent=list.length?'请核对并勾选需要恢复的箱子。':'未找到可以安全扩大的对应行。请核对备份或发来配置。';
+ const selected=()=>list.filter(r=>r.check.checked);
+ for(const r of list){
+ const tr=rows.insertRow(),check=r.check=document.createElement('input');check.type='checkbox';check.onchange=()=>save.disabled=!selected().length;
+ tr.insertCell().append(check);for(const text of [r.name,...[r.a,r.b,r].map(v=>v.x+' × '+v.y)])tr.insertCell().textContent=text;
+ }
+ save.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([output(now,selected())],{type:'text/plain;charset=utf-8'}));a.download='ContainerFlow.settings.ini';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+ }catch(e){msg.textContent=e.message}
+};
+</script></html>
