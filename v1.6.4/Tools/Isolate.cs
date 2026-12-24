@@ -1,0 +1,1 @@
+using System.Linq;using Mono.Cecil;class Isolate{static void Main(string[] a){var m=ModuleDefinition.ReadModule(a[0]);var t=m.Types.Single(x=>x.Name=="Data");t.Methods.Single(x=>x.Name==".cctor").Body.Instructions[0].Operand=t;m.Write(a[1]);}}
