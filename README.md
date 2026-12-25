@@ -1,9 +1,9 @@
 # ContainerFlow 1.6.6
 
 > [!WARNING]
-> **Stop using the 1.6.4 client.** An initialization error can prevent the F9 menu from loading. Upgrade to 1.6.6. The 1.6.4 server DLL is unchanged and is still the correct version.
+> **Stop using the 1.6.4 client.** An initialization error can prevent the F9 menu from loading. Upgrade to 1.6.6. Update both DLLs to 1.6.6. Server behavior is unchanged.
 >
-> **请停用 1.6.4 客户端。** 初始化错误可能导致 F9 菜单无法打开。请升级至 1.6.6。服务端仍使用 1.6.4，无需另找新版。
+> **请停用 1.6.4 客户端。** 初始化错误可能导致 F9 菜单无法打开。请升级至 1.6.6。请同时更新两端 DLL 至 1.6.6，服务端功能不变。
 
 ## SPT 5.0 · Downloads / 下载
 

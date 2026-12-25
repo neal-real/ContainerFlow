@@ -6,7 +6,7 @@
 2. 将 SPTarkov.Server.Core.dll、SPTarkov.DI.dll、SemanticVersioning.dll 及依赖放入 Server/refs。
 3. 执行 `dotnet build Client/ContainerFlowMenu.csproj -c Release` 和 `dotnet build Server/ContainerFlow.csproj -c Release`。只取各自 bin/Release/net10.0 下的主 DLL，配合发布包的 boxes.json 使用。
 ## 分区与版本
-客户端 1.6.6，服务端沿用 1.6.4。Settings 以名称匹配。原容器 25–60，安全箱 61–77，背包 78–150，自定义 151，技能 152–208，跳蚤 209–210。模板清单在 Tools/grids.tsv，列依次为配置键、模板 ID、从零开始的分区索引、原始列数和行数。面板编号从 1 开始。多分区名称中第一个尺寸是原始参考，末尾为打开界面时获取的服务端尺寸。名称作为配置键，请勿随意修改。
+客户端 1.6.6，服务端 1.6.6。Settings 以名称匹配。原容器 25–60，安全箱 61–77，背包 78–150，自定义 151，技能 152–208，跳蚤 209–210。模板清单在 Tools/grids.tsv，列依次为配置键、模板 ID、从零开始的分区索引、原始列数和行数。面板编号从 1 开始。多分区名称中第一个尺寸是原始参考，末尾为打开界面时获取的服务端尺寸。名称作为配置键，请勿随意修改。
 服务端 GearGrids.Extend 在内存内补充映射，无需覆盖 boxes.json。Token 给分区索引加正号，标记仅修改尺寸。此标记只用于内部传参。旧容器和自定义数据沿用原逻辑。独立的全局重量开关保持生效。
 ## 本次 DLL 和验证
 环境缺少完整游戏依赖。DLL 使用 Mono.Cecil 0.11 从正式发布分支的客户端 1.6.3 和服务端 1.6.2 增量更新，未在游戏内验证。Tools 下 ClientUpdate、ServerUpdate 仅为生成上一版的历史程序。不要将其直接用于 1.6.4。
@@ -14,8 +14,8 @@
 Tools/GearTest.cs 用于独立测试。仅在临时目录用 Isolate.cs 替换测试副本的路径定位类型，以免依赖 BepInEx。建立模拟 BepInEx/plugins/ContainerFlow 和 BepInEx/config 目录，后者的 ContainerFlow.settings.ini 只写入武器箱 = 20 20 1、同时上架上限 = 168 两行。以 .NET 10 运行 GearTest，参数依次为客户端测试副本、服务端 DLL、grids.tsv。测试会写配置，不要在游戏目录运行测试。该副本不用于安装。
 
 ## 1.6.5 客户端修复
-发布补丁使用 Tools/Repair.cs 和 Mono.Cecil 0.11 从原始 1.6.4 客户端生成。运行 Repair.exe 原DLL路径 新DLL路径 fix。仅修正 body 长度及客户端版本。GearBuild.cs 已限制为仅扩展字符串数组。服务端请保留 1.6.4。
+发布补丁使用 Tools/Repair.cs 和 Mono.Cecil 0.11 从原始 1.6.4 客户端生成。运行 Repair.exe 原DLL路径 新DLL路径 fix。仅修正 body 长度及客户端版本。GearBuild.cs 已限制为仅扩展字符串数组。当时的服务端版本为 1.6.4。
 测试时在独立临时目录运行 Repair.exe 新DLL路径 测试DLL路径 test，再用 .NET 10 运行 WindowTest.exe 测试DLL路径。test 只用于隔离游戏依赖，生成物不可安装。
 
 ## 1.6.6 面板加宽
-发布包仅含客户端。使用 Tools/Layout.cs 和 Mono.Cecil 0.11 执行 Layout.exe 原1.6.5客户端路径 新1.6.6客户端路径 fix。旧 GearBuild.cs 只用于生成上一版中间文件。Panel.cs 已同步新布局。服务端仍使用 1.6.4。
+完整包和升级包均包含客户端与服务端。使用 Tools/Layout.cs 和 Mono.Cecil 0.11 执行 Layout.exe 原1.6.5客户端路径 新1.6.6客户端路径 fix。旧 GearBuild.cs 只用于生成上一版中间文件。Panel.cs 已同步新布局。服务端基于 1.6.4，仅同步模组声明、程序集及文件版本为 1.6.6，功能不变。

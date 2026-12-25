@@ -1,4 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
-<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Version>1.6.4</Version><NuGetAudit>false</NuGetAudit></PropertyGroup>
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Version>1.6.6</Version><NuGetAudit>false</NuGetAudit></PropertyGroup>
 <ItemGroup><Reference Include="refs/*.dll" Private="false"/></ItemGroup>
 </Project>

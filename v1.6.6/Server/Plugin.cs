@@ -17,7 +17,7 @@ public record Metadata : IModMetadata {
     public string Name {get;init;}="ContainerFlow";
     public string Author {get;init;}="neal2137031142";
     public List<string> Contributors {get;init;}
-    public SemanticVersioning.Version Version {get;init;}=new("1.6.4",false);
+    public SemanticVersioning.Version Version {get;init;}=new("1.6.6",false);
     public SemanticVersioning.Range SptVersion {get;init;}=new("~5.0.0",false);
     public bool HasPrepatcher {get;init;}
     public List<string> Incompatibilities {get;init;}=[];
