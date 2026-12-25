@@ -1,4 +1,19 @@
-# ContainerFlow
+# ContainerFlow 1.6.6
+
+> [!WARNING]
+> **Stop using the 1.6.4 client.** An initialization error can prevent the F9 menu from loading. Upgrade to 1.6.6. The 1.6.4 server DLL is unchanged and is still the correct version.
+>
+> **请停用 1.6.4 客户端。** 初始化错误可能导致 F9 菜单无法打开。请升级至 1.6.6。服务端仍使用 1.6.4，无需另找新版。
+
+## SPT 5.0 · Downloads / 下载
+
+- [New install / 全新安装](https://github.com/neal-real/ContainerFlow/raw/refs/heads/main/v1.6.6/ContainerFlow-1.6.6-SPT5-GameRoot.zip)
+- [Upgrade / 保留配置升级](https://github.com/neal-real/ContainerFlow/raw/refs/heads/main/v1.6.6/ContainerFlow-1.6.6-SPT5-Upgrade.zip)
+- [Source / 源码](v1.6.6/) · [Source ZIP / 源码包](v1.6.6/ContainerFlow-1.6.6-Source.zip)
+
+1.6.6 fixes the client loading issue and widens the F9 panel to fit all nine tabs. Close the game and server, back up your profile and configuration, then merge the two folders from **one** package into your SPT root. The upgrade package leaves `boxes.json` intact.
+
+1.6.6 修复了客户端加载问题，加宽 F9 面板以显示全部九个选项卡。关闭游戏和服务端，备份存档与配置。选择一个安装包，将其中的 `BepInEx` 和 `SPT_Runtime` 合并到 SPT 根目录。已有用户请用升级包，避免覆盖 `boxes.json`。
 
 A bilingual stash editor for local, offline SPT 5.0. Open the Gear tab with your personal stash visible and press **F9**. Switch between English and Chinese in the upper right. F12 changes the hotkey.
 
@@ -10,9 +25,13 @@ Edit container dimensions and empty weight, item weight, carry thresholds, stami
 
 适用于本机离线 SPT 5.0。进入角色装备页，显示个人仓库后按 **F9**。右上角可切换中英文。可修改容器、负重、耐力、技能、血量、跳蚤市场与商人好感。保存数值后重启服务端和游戏。
 
-请先备份存档和配置。缩容、停用或卸载前务必清空扩容的箱子。从 1.5.2 升级只需替换客户端 DLL，保留原配置和 boxes.json。仓库提供源码，GitHub 的源码压缩包不能直接安装。
+请先备份存档和配置。缩容、停用或卸载前务必清空扩容的箱子。仓库提供源码，GitHub 的源码压缩包不能直接安装。
 
 ## Build from source
+
+For 1.6.6, see [build notes](v1.6.6/README.md).
+
+### Legacy build instructions
 
 Use the .NET 10 SDK and a matching local SPT 5.0 installation. Start the game once to generate IL2CPP interop assemblies. Keep local dependencies out of version control.
 
